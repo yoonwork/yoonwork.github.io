@@ -48,12 +48,13 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   <header>
     <div class="mark">SLIME LAB</div>
     <h1>개인정보처리방침 · Privacy Policy</h1>
-    <p class="meta">시행일 Effective date: 2026-11-19 · 앱 사용 통계 추가 (App usage statistics added)</p>
+    <p class="meta">시행일 Effective date: 2026-12-10 · 웹 버전 추가 (Web version added)</p>
   </header>
 
   <nav id="platformNav" aria-label="플랫폼">
     <a href="#android">안드로이드 Android</a>
     <a href="#ios">아이폰 iPhone</a>
+    <a href="#web">웹 Web</a>
   </nav>
 
   <section id="android" data-platform="android">
@@ -94,6 +95,17 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     </ul>
     <p>이 정보는 개발자에게 전송되지 않으며, 앱을 삭제하면 함께 지워집니다(아래 랭킹 계정은 예외). 회원가입이 없고 외부 분석 도구(SDK)는 쓰지 않습니다. 앱 사용 통계는 아래 "앱 사용 통계"를 보세요.</p>
     <p class="en">English summary: On iPhone the developer does not collect personal data such as names or contacts. The free version shows Google AdMob ads; the App Tracking Transparency prompt lets you allow personalized ads (using the IDFA) or keep them non-personalized, and you can change this anytime in Settings. Rankings use Apple Game Center: if you are signed in, your scores and toy tap counts appear on leaderboards with your Game Center nickname. PREMIUM is purchased through Apple; the developer never receives payment details. Saved slimes, scores and settings stay on your device.</p>
+  </section>
+
+  <section id="web" data-platform="web">
+    <h2>웹 버전 (slimelab.jsoperation.kr)</h2>
+    <h3>수집하는 정보</h3>
+    <p>웹 버전도 개발자가 이름·이메일·연락처 같은 개인정보를 모으지 않습니다. 만든 슬라임·섬·기록·설정은 브라우저 저장공간(localStorage·IndexedDB)에만 저장되며 개발자 서버로 보내지 않습니다. 브라우저의 사이트 데이터를 지우면 함께 사라지고, 앱 저장과는 따로입니다. 웹 버전에는 닉네임 랭킹이 없습니다(내 기록만 기기에 보여요).</p>
+    <h3>광고와 쿠키 (Google AdSense)</h3>
+    <p>웹 버전에는 Google AdSense 광고가 나올 수 있습니다. 광고를 보여 주기 위해 Google과 광고 파트너가 쿠키나 비슷한 기술을 쓰고, IP 주소, 브라우저·기기 종류, 대략적인 위치, 광고 표시·클릭 기록 같은 정보를 처리할 수 있습니다. 맞춤 광고는 <a href="https://adssettings.google.com/">Google 광고 설정</a>에서 끄거나, 브라우저 설정에서 쿠키를 지우거나 막을 수 있습니다. Google이 정보를 쓰는 방법은 <a href="https://policies.google.com/technologies/partner-sites">Google 파트너 사이트 정책</a>을 보세요. 유럽 등 동의가 필요한 지역에서는 광고를 내보내지 않습니다.</p>
+    <h3>오프라인 저장</h3>
+    <p>빨리 열리도록 서비스 워커가 사이트 파일(그림·소리·코드)을 브라우저에 저장해 둡니다. 개인정보는 들어 있지 않습니다.</p>
+    <p class="en">Web version: the developer collects no personal data; your slimes and progress stay in your browser's storage. The web version may show Google AdSense ads; Google and its partners may use cookies and process IP address, browser/device type, approximate location and ad interactions. You can turn off personalized ads at adssettings.google.com or clear/block cookies in your browser. Ads are not served in regions that require consent (EEA, UK, Switzerland). A service worker caches site files (no personal data) for faster loading.</p>
   </section>
 
   <section>
@@ -142,7 +154,7 @@ a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 // ?p=android / ?p=ios: 그 플랫폼 부분만 보여요(앱 안에서 열 때). 없으면 둘 다.
 (function(){
   var p='';try{p=new URLSearchParams(location.search).get('p')||''}catch(e){}
-  if(p!=='android'&&p!=='ios')return;
+  if(p!=='android'&&p!=='ios'&&p!=='web')return;
   document.querySelectorAll('[data-platform]').forEach(function(s){s.hidden=s.getAttribute('data-platform')!==p});
   var nav=document.getElementById('platformNav');if(nav)nav.hidden=true;
 })();
